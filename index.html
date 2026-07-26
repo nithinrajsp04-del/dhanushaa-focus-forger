@@ -59,6 +59,18 @@ header{padding:30px 24px 18px;text-align:center;}
 .goal-days-label{font-size:.6rem;color:var(--text2);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
 .goal-sub{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--text3);margin-top:10px;}
 
+/* STREAK CARD */
+.streak-wrap{margin:0 20px 20px;}
+.streak-card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(239,68,68,.10));border:1px solid rgba(245,158,11,.35);border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:16px;}
+.streak-card::after{content:'';position:absolute;top:-40%;right:-10%;width:140px;height:140px;border-radius:50%;background:var(--amber);filter:blur(60px);opacity:.2;}
+.streak-flame{font-size:2rem;flex-shrink:0;position:relative;z-index:1;animation:fireShake .8s ease-in-out infinite alternate;}
+.streak-flame.cold{filter:grayscale(1) opacity(.5);animation:none;}
+.streak-body{flex:1;position:relative;z-index:1;}
+.streak-count{font-family:'DM Mono',monospace;font-weight:800;font-size:1.3rem;color:#fcd34d;line-height:1.2;}
+.streak-label{font-size:.68rem;color:var(--text2);font-family:'DM Mono',monospace;margin-top:2px;}
+.streak-best{position:relative;z-index:1;text-align:right;font-family:'DM Mono',monospace;font-size:.62rem;color:var(--text3);white-space:nowrap;}
+.streak-best strong{color:var(--text2);}
+
 /* OVERALL PROGRESS */
 .overall{margin:0 20px 28px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 20px;}
 .overall-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;}
@@ -178,19 +190,23 @@ header{padding:30px 24px 18px;text-align:center;}
 /* MOTIVATION MODAL */
 .mot-overlay{position:fixed;inset:0;background:rgba(6,6,10,.78);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s ease;}
 .mot-overlay.show{opacity:1;pointer-events:auto;}
-.mot-modal{background:linear-gradient(160deg,var(--surface),var(--bg3));border:1px solid var(--border2);border-radius:22px;padding:1.6rem 1.6rem 1.4rem;max-width:360px;width:100%;position:relative;transform:scale(.92) translateY(10px);transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 30px 80px rgba(0,0,0,.5);--mot-c1:#6366f1;--mot-c2:#818cf8;}
+.mot-modal{background:linear-gradient(160deg,color-mix(in srgb,var(--mot-c1) 16%,var(--surface)),var(--bg3) 65%);border:1px solid color-mix(in srgb,var(--mot-c1) 45%,var(--border2));border-radius:22px;padding:1.6rem 1.6rem 1.4rem;max-width:360px;width:100%;position:relative;transform:scale(.92) translateY(10px);transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s;box-shadow:0 30px 80px rgba(0,0,0,.5), 0 0 60px -10px color-mix(in srgb,var(--mot-c1) 55%,transparent);--mot-c1:#6366f1;--mot-c2:#818cf8;overflow:hidden;}
 .mot-overlay.show .mot-modal{transform:scale(1) translateY(0);}
 .mot-modal::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,var(--mot-c1),var(--mot-c2));}
-.mot-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.mot-modal::after{content:'';position:absolute;top:-40%;right:-25%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--mot-c2),transparent 70%);opacity:.28;filter:blur(20px);pointer-events:none;}
+.mot-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;z-index:1;}
 .mot-close:hover{background:var(--surface2);color:var(--text);}
-.mot-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:.5rem;padding-right:30px;}
-.mot-msg{font-size:.9rem;line-height:1.5;color:var(--text2);margin-bottom:1.2rem;font-weight:600;}
-.mot-cta{width:100%;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;padding:11px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--mot-c1),var(--mot-c2));color:#fff;cursor:pointer;transition:transform .15s;}
+.mot-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:.5rem;padding-right:30px;position:relative;z-index:1;}
+.mot-msg{font-size:.9rem;line-height:1.5;color:#e4e6ff;margin-bottom:1.2rem;font-weight:600;position:relative;z-index:1;}
+.mot-cta{width:100%;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;padding:11px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--mot-c1),var(--mot-c2));color:#fff;cursor:pointer;transition:transform .15s;position:relative;z-index:1;box-shadow:0 8px 24px -6px color-mix(in srgb,var(--mot-c1) 60%,transparent);}
 .mot-cta:hover{transform:scale(1.02);}
 .notif.show{transform:translateX(-50%) translateY(0);}
 .notif.timer-toast{border-color:var(--green);background:linear-gradient(135deg,rgba(34,197,94,.15),var(--surface2));}
 @media(max-width:1050px){.timer-layout{grid-template-columns:1fr;}}
 @media(max-width:650px){.timer-time{font-size:1.2rem;}}
+
+/* CONFETTI BURST */
+.confetti-piece{position:fixed;top:-20px;border-radius:2px;pointer-events:none;z-index:3000;will-change:transform,opacity;}
 
 footer{text-align:center;padding:32px 20px 10px;font-family:'DM Mono',monospace;font-size:.64rem;color:var(--text3);line-height:1.6;}
 </style>
@@ -231,6 +247,17 @@ footer{text-align:center;padding:32px 20px 10px;font-family:'DM Mono',monospace;
       <div class="goal-days" id="neetDays">0d 00h 00m 00s</div>
       <div class="goal-days-label">time remaining</div>
       <div class="goal-sub">NEET Mode shows the full syllabus — Class 11 + 12.</div>
+    </div>
+  </div>
+
+  <div class="streak-wrap">
+    <div class="streak-card">
+      <div class="streak-flame" id="streakFlame">🔥</div>
+      <div class="streak-body">
+        <div class="streak-count" id="streakCount">0-day streak</div>
+        <div class="streak-label" id="streakLabel">Complete a chapter or a focus session today to start your streak</div>
+      </div>
+      <div class="streak-best">Best streak<br/><strong id="streakBest">0 days</strong></div>
     </div>
   </div>
 
@@ -476,9 +503,15 @@ function renderGrid(key,s){
 }
 
 function toggleChap(id){
+  const wasDone=!!state[id];
   state[id]=!state[id];
   saveState();
   renderAll();
+  if(!wasDone && state[id]){
+    fireConfetti();
+    bumpStreak();
+    showNotif('✅ Chapter marked complete — great work!',true);
+  }
 }
 
 function setGoal(goal){
@@ -544,6 +577,58 @@ function switchView(view){
   document.querySelectorAll('.page-nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
   document.querySelectorAll('.view-page').forEach(p=>p.classList.toggle('active',p.id==='view-'+view));
   if(view==='timer')renderTimerSessions();
+}
+
+/* ══════════ DAILY STREAK ══════════ */
+function loadStreak(){try{const s=localStorage.getItem('neet_board_tracker_streak_v1');return s?JSON.parse(s):{current:0,best:0,lastDate:null};}catch(e){return{current:0,best:0,lastDate:null};}}
+function saveStreakData(d){try{localStorage.setItem('neet_board_tracker_streak_v1',JSON.stringify(d));}catch(e){}}
+let streakData=loadStreak();
+
+function daysBetween(a,b){
+  const da=new Date(a+'T00:00:00'), db=new Date(b+'T00:00:00');
+  return Math.round((db-da)/86400000);
+}
+
+// call this any time the user does something that should count toward today's streak
+function bumpStreak(){
+  const today=todayStr();
+  if(streakData.lastDate===today) { renderStreak(); return; } // already counted today
+  if(streakData.lastDate){
+    const gap=daysBetween(streakData.lastDate,today);
+    streakData.current = gap===1 ? streakData.current+1 : 1;
+  } else {
+    streakData.current=1;
+  }
+  streakData.lastDate=today;
+  streakData.best=Math.max(streakData.best,streakData.current);
+  saveStreakData(streakData);
+  renderStreak();
+}
+
+// on load: if the streak's last active day isn't today or yesterday, it's broken (reset display only, keep best)
+function checkStreakDecay(){
+  if(!streakData.lastDate){renderStreak();return;}
+  const today=todayStr();
+  const gap=daysBetween(streakData.lastDate,today);
+  if(gap>1){streakData.current=0;saveStreakData(streakData);}
+  renderStreak();
+}
+
+function renderStreak(){
+  const flame=document.getElementById('streakFlame');
+  const countEl=document.getElementById('streakCount');
+  const labelEl=document.getElementById('streakLabel');
+  const bestEl=document.getElementById('streakBest');
+  const today=todayStr();
+  const activeToday = streakData.lastDate===today && streakData.current>0;
+  countEl.textContent = `${streakData.current}-day streak`;
+  bestEl.textContent = `${streakData.best} day${streakData.best!==1?'s':''}`;
+  flame.classList.toggle('cold', !activeToday);
+  labelEl.textContent = activeToday
+    ? "You've studied today — keep it going tomorrow!"
+    : (streakData.current>0
+        ? "Streak at risk — complete a chapter or focus session today"
+        : "Complete a chapter or a focus session today to start your streak");
 }
 
 /* ══════════ FOCUS TIMER (Days · Hours · Minutes · Seconds) ══════════ */
@@ -680,6 +765,8 @@ function timerComplete(){
     const mins=Math.max(1,Math.round(timerTotal/60));
     sessions.push({task,mins,startTs:sessionStartTs,endTs:Date.now(),date:todayStr()});
     saveSessions();renderTimerSessions();
+    fireConfetti();
+    bumpStreak();
     showNotif(`✅ Session complete — ${task} (${fmtMins(mins)})`,true);
   }else{
     showNotif('☕ Break over! Back to work!',true);
@@ -780,13 +867,52 @@ function launchTimer(taskName){
   showNotif(`⏱ Timer started — ${taskName}`,true);
 }
 
+/* ══════════ COLORFUL NOTIFICATION + CONFETTI (every entry) ══════════ */
+const NOTIF_COLORS=[
+  ['#6366f1','#818cf8'],['#ef4444','#f97316'],['#22c55e','#4ade80'],['#06b6d4','#22d3ee'],
+  ['#a855f7','#c084fc'],['#ec4899','#f472b6'],['#f59e0b','#fbbf24'],['#14b8a6','#5eead4']
+];
+function randColorPair(){return NOTIF_COLORS[Math.floor(Math.random()*NOTIF_COLORS.length)];}
+
 function showNotif(msg,isTimer){
   const n=document.getElementById('notif');
+  const [c1,c2]=randColorPair();
   document.getElementById('notifMsg').textContent=msg;
   n.className='notif'+(isTimer?' timer-toast':'');
+  n.style.background=`linear-gradient(135deg, ${c1}33, ${c2}22)`;
+  n.style.borderColor=c1;
+  n.style.color='#fff';
+  n.style.boxShadow=`0 10px 30px rgba(0,0,0,.4), 0 0 24px ${c1}55`;
   n.classList.add('show');
   clearTimeout(nT);
   nT=setTimeout(()=>n.classList.remove('show'),3600);
+}
+
+function fireConfetti(){
+  const count=26;
+  const colors=['#6366f1','#818cf8','#ef4444','#f97316','#22c55e','#06b6d4','#a855f7','#ec4899','#f59e0b','#14b8a6'];
+  for(let i=0;i<count;i++){
+    const piece=document.createElement('div');
+    piece.className='confetti-piece';
+    const size=(6+Math.random()*7);
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    const startX=Math.random()*window.innerWidth;
+    const drift=(Math.random()-0.5)*220;
+    const rot=Math.random()*720-360;
+    const dur=1800+Math.random()*1200;
+    const delay=Math.random()*180;
+    piece.style.left=startX+'px';
+    piece.style.width=size+'px';
+    piece.style.height=(size*0.4+size*Math.random())+'px';
+    piece.style.background=color;
+    piece.style.opacity='1';
+    document.body.appendChild(piece);
+    piece.animate([
+      {transform:`translate(0,0) rotate(0deg)`,opacity:1},
+      {transform:`translate(${drift}px, ${window.innerHeight+40}px) rotate(${rot}deg)`,opacity:0}
+    ],{duration:dur,delay,easing:'cubic-bezier(.25,.46,.45,.94)',fill:'forwards'});
+    setTimeout(()=>piece.remove(),dur+delay+80);
+  }
 }
 
 /* ══════════ DAILY MOTIVATION POPUP (random on every open) ══════════ */
@@ -824,7 +950,8 @@ setSideQuote();
 tickCountdowns();
 setInterval(tickCountdowns,1000);
 updateDisplay();drawTimerRing(timerLeft,timerTotal);resetLive();renderTimerSessions();
-showMotivation();
+checkStreakDecay();
+setTimeout(showMotivation, 500);
 </script>
 </body>
 </html>
